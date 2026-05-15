@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structural Integration | Gold Coast Biomechanics</title>
+    <link rel="icon" href="https://static.wixstatic.com/media/76d2f5_5f19a6fe02884894b7bac3b31451548e%7Emv2.jpg/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/76d2f5_5f19a6fe02884894b7bac3b31451548e%7Emv2.jpg" type="image/jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================
+           DESIGN SYSTEM — Gold Coast Biomechanics
+           ======================================== */
+        :root {
+            --green: #3BA44B;
+            --green-dark: #2E8B3C;
+            --teal: #46AAAD;
+            --teal-dark: #009F93;
+            --teal-light: #EFFBFA;
+            --cream: #FAF8F5;
+            --white: #FFFFFF;
+            --black: #111111;
+            --gray: #555555;
+            --gray-light: #888888;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 16px 50px rgba(0,0,0,0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 40px;
+            --font-heading: 'DM Serif Display', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --max-width: 1200px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--cream);
+            color: var(--black);
+            line-height: 1.7;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========================================
+           TYPOGRAPHY
+           ======================================== */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); }
+        h3 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+        h4 { font-size: clamp(1.1rem, 2vw, 1.5rem); }
+
+        .section-label {
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--green);
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        p { margin-bottom: 1rem; }
+        p:last-child { margin-bottom: 0; }
+
+        /* ========================================
+           BUTTONS
+           ======================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: var(--radius-xl);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all var(--transition);
+        }
+        .btn-primary {
+            background: var(--green);
+            color: var(--white);
+        }
+        .btn-primary:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 164, 75, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--teal);
+            border-color: var(--teal);
+        }
+        .btn-outline:hover {
+            background: var(--teal);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        .btn-white {
+            background: var(--white);
+            color: var(--teal-dark);
+        }
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ========================================
+           NAVIGATION
+           ======================================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            transition: all var(--transition);
+        }
+        .nav.scrolled {
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(20px);
+            padding: 12px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+        }
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .nav-logo svg {
+            height: 50px;
+            width: auto;
+            transition: var(--transition);
+        }
+        .nav.scrolled .nav-logo svg { height: 40px; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--white);
+            transition: color var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--green);
+            transition: width var(--transition);
+        }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { width: 100%; }
+        .nav.scrolled .nav-links a { color: var(--black); }
+        .nav-links .btn { padding: 10px 24px; font-size: 0.85rem; }
+        .nav-links .btn-primary { color: var(--white); }
+
+        /* Mobile menu */
+        .menu-toggle { display: none; }
+        .menu-icon {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 8px;
+        }
+        .menu-icon span {
+            width: 28px;
+            height: 2.5px;
+            background: var(--white);
+            transition: all var(--transition);
+            border-radius: 2px;
+        }
+        .nav.scrolled .menu-icon span { background: var(--black); }
+
+        @media (max-width: 768px) {
+            .menu-icon { display: flex; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 360px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                gap: 32px;
+                padding: 40px;
+                transition: right var(--transition);
+                box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+            }
+            .nav-links a { color: var(--black) !important; font-size: 1.1rem; }
+            .menu-toggle:checked ~ .nav-inner .nav-links { right: 0; }
+            .menu-toggle:checked ~ .nav-inner .menu-icon span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            .menu-toggle:checked ~ .nav-inner .menu-icon span:nth-child(2) { opacity: 0; }
+            .menu-toggle:checked ~ .nav-inner .menu-icon span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+            .menu-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.4);
+                z-index: 998;
+            }
+            .menu-toggle:checked ~ .menu-overlay { display: block; }
+        }
+
+        /* ========================================
+           HERO
+           ======================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 60%, transparent 100%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 650px;
+            padding: 120px 0 80px;
+        }
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+        .hero h1 span {
+            display: block;
+            color: var(--green);
+            font-style: italic;
+        }
+        .hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+
+        /* Subpage hero (shorter) */
+        .hero-sub {
+            min-height: 50vh;
+            text-align: center;
+            justify-content: center;
+        }
+        .hero-sub .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 140px 0 60px;
+        }
+        .hero-sub h1 { margin-bottom: 16px; }
+        .hero-sub p { margin: 0 auto 36px; }
+
+        /* ========================================
+           SECTIONS
+           ======================================== */
+        section { padding: 100px 0; }
+
+        .section-white { background: var(--white); }
+        .section-cream { background: var(--cream); }
+        .section-teal {
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            color: var(--white);
+        }
+        .section-teal .section-label { color: rgba(255,255,255,0.7); }
+        .section-teal-light { background: var(--teal-light); }
+
+        .section-header {
+            max-width: 600px;
+            margin-bottom: 60px;
+        }
+        .section-header.centered {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ========================================
+           GRID LAYOUTS
+           ======================================== */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; gap: 40px; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .grid-4 { grid-template-columns: 1fr; }
+            section { padding: 60px 0; }
+        }
+
+        /* ========================================
+           CARDS
+           ======================================== */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+        .card-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--teal-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--teal);
+            font-size: 1.5rem;
+        }
+        .card h4 {
+            color: var(--teal-dark);
+            margin-bottom: 12px;
+        }
+        .card p { color: var(--gray); font-size: 0.95rem; }
+
+        .card-teal {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .card-teal:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-4px);
+        }
+        .card-teal h4 { color: var(--white); }
+        .card-teal p { color: rgba(255,255,255,0.85); }
+
+        /* ========================================
+           FEATURE BAR
+           ======================================== */
+        .feature-bar {
+            background: var(--white);
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 48px;
+        }
+        .feature-bar .grid-3 { gap: 48px; }
+        .feature-item {
+            text-align: center;
+            padding: 0 16px;
+        }
+        .feature-item:not(:last-child) {
+            border-right: 1px solid #eee;
+        }
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--teal-light) 0%, #E0F5F5 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.6rem;
+        }
+        .feature-item h4 {
+            color: var(--teal);
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+        .feature-item p { color: var(--gray); font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .feature-bar { margin-top: -30px; padding: 32px 24px; border-radius: var(--radius-md); }
+            .feature-item:not(:last-child) { border-right: none; border-bottom: 1px solid #eee; padding-bottom: 24px; }
+        }
+
+        /* ========================================
+           CONTENT IMAGE LAYOUT
+           ======================================== */
+        .content-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            position: relative;
+        }
+        .content-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .content-image:hover img {
+            transform: scale(1.03);
+        }
+        /* Decorative blob behind image */
+        .image-wrapper {
+            position: relative;
+        }
+        .image-wrapper::before {
+            content: '';
+            position: absolute;
+            width: 120%;
+            height: 120%;
+            top: -10%;
+            left: -10%;
+            background: radial-gradient(circle, var(--teal-light) 0%, transparent 70%);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        /* ========================================
+           GALLERY
+           ======================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+        .gallery-item {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .gallery-item img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* ========================================
+           CTA SECTION
+           ======================================== */
+        .cta-section {
+            text-align: center;
+            padding: 100px 0;
+        }
+        .cta-section h2 { margin-bottom: 16px; }
+        .cta-section p { max-width: 600px; margin: 0 auto 24px; }
+        .cta-contact {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 32px 0;
+            font-size: 0.95rem;
+        }
+        .cta-contact a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            transition: color var(--transition);
+        }
+        .cta-contact a:hover { color: var(--green); }
+
+        /* ========================================
+           FOOTER
+           ======================================== */
+        .footer {
+            background: var(--black);
+            color: rgba(255,255,255,0.7);
+            padding: 80px 0 40px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        .footer-brand p { font-size: 0.9rem; margin-top: 20px; line-height: 1.8; }
+        .footer h5 {
+            font-family: var(--font-body);
+            font-weight: 600;
+            color: var(--white);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            font-size: 0.9rem;
+            transition: color var(--transition);
+        }
+        .footer-links a:hover { color: var(--green); }
+
+        .footer-subscribe {
+            display: flex;
+            gap: 0;
+            margin-top: 8px;
+        }
+        .footer-subscribe input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-right: none;
+            border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+            background: rgba(255,255,255,0.05);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color var(--transition);
+        }
+        .footer-subscribe input::placeholder { color: rgba(255,255,255,0.4); }
+        .footer-subscribe input:focus { border-color: var(--green); }
+        .footer-subscribe button {
+            padding: 12px 24px;
+            background: var(--green);
+            color: var(--white);
+            border: none;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+        .footer-subscribe button:hover { background: var(--green-dark); }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+            font-size: 0.9rem;
+        }
+        .social-links a:hover {
+            background: var(--green);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; gap: 12px; }
+        }
+
+        /* ========================================
+           SCROLL REVEAL ANIMATION
+           ======================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ========================================
+           AUDIENCE LIST
+           ======================================== */
+        .audience-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .audience-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+        .audience-list .emoji {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--teal-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .audience-list strong { color: var(--black); }
+
+        /* ========================================
+           SERVICE CARDS (homepage)
+           ======================================== */
+        .service-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 32px;
+            text-align: center;
+            transition: all var(--transition);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+        .service-card-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: var(--teal-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .service-card h4 { color: var(--teal-dark); margin-bottom: 12px; }
+        .service-card p { color: rgba(255,255,255,0.85); font-size: 0.9rem; }
+
+        .section-teal .service-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .section-teal .service-card h4 { color: var(--white); }
+        .section-teal .service-card:hover {
+            background: rgba(255,255,255,0.18);
+        }
+
+        /* ========================================
+           UTILITIES
+           ======================================== */
+        .text-center { text-align: center; }
+        .mb-0 { margin-bottom: 0; }
+        .mt-40 { margin-top: 40px; }
+
+        /* ========================================
+           SERIES CARDS
+           ======================================== */
+        .series-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            transition: all var(--transition);
+        }
+        .series-card:hover {
+            background: rgba(255,255,255,0.18);
+            transform: translateY(-4px);
+        }
+        .series-number {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--white);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .series-card h4 { color: var(--white); margin-bottom: 12px; }
+        .series-card p { color: rgba(255,255,255,0.85); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<!-- ==========================================
+     NAVIGATION
+     ========================================== -->
+<nav class="nav" id="nav">
+    <input type="checkbox" class="menu-toggle" id="menu-toggle">
+    <label class="menu-overlay" for="menu-toggle"></label>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">
+            <svg preserveAspectRatio="xMidYMid meet" data-bbox="87.937 78.172 199.723 211.069" height="50" viewBox="87.937 78.172 199.723 211.069" xmlns="http://www.w3.org/2000/svg">
+                <g>
+                    <defs>
+                        <clipPath id="lc1"><path d="M126 78.125h101V236H126Zm0 0"></path></clipPath>
+                        <clipPath id="lc2"><path d="M144 154h93.98v78H144Zm0 0"></path></clipPath>
+                    </defs>
+                    <g clip-path="url(#lc1)">
+                        <path d="M178.668 233.137a59 59 0 0 0 10.496 2.617c-7.601.574-15.426-.383-23.09-3.031-30.183-10.465-46.594-43.649-36.16-73.957 1.59-4.625 3.242-8.328 6.106-12.953 20.8-38 2.257-67.641 2.257-67.641s24.012 17.355 15.774 50.601c14.344-9.062 32.504-11.773 49.773-5.773a57.46 57.46 0 0 1 22.774 14.578c-3.946-2.55-8.27-4.656-12.914-6.285-29.735-10.305-61.668 4.148-71.368 32.289-9.636 28.11 6.614 59.25 36.352 69.555m0 0" fill="#39ab4a"></path>
+                    </g>
+                    <path d="M185.516 96.36q.458.942.722 1.956.27 1.02.332 2.063c.04.7.016 1.394-.082 2.09a10.7 10.7 0 0 1-.48 2.031q-.345.99-.871 1.898a10.8 10.8 0 0 1-2.75 3.113q-.832.633-1.774 1.094c-.629.305-1.277.547-1.953.723a10.5 10.5 0 0 1-4.137.25 10.3 10.3 0 0 1-2.023-.484 10.5 10.5 0 0 1-3.582-2.098q-.78-.696-1.414-1.531a10.7 10.7 0 0 1-1.813-3.738q-.27-1.014-.328-2.063a10.7 10.7 0 0 1 1.43-6.02 10.65 10.65 0 0 1 6.477-4.93 10.5 10.5 0 0 1 4.136-.25q1.037.141 2.028.485a10.6 10.6 0 0 1 6.082 5.41m0 0" fill="#39ab4a"></path>
+                    <g clip-path="url(#lc2)">
+                        <path d="M231.176 203.145c-14.028 18.476-23.504 15.828-32.281 13.753 0 0 11.925-1.023 16.285-8.773 1.683-3-1.782-5.488-5.407-1.82-3.628 3.668-13.168 1.117-18.796.574-5.63-.543-10.72-1.563-14.82 7.625-21.723-11.676-32.345-35.988-24.489-58.832.125-.352.254-.734.379-1.086a46.4 46.4 0 0 0-5.184 10.527c-8.808 25.59 6.14 54.082 33.364 63.528 9.761 3.379 19.304 3.507 28.62.988 13.36-3.637 23.505-14.867 29.133-28.332-2.449-.957-5.246-.223-6.804 1.848m0 0" fill="#009f93"></path>
+                    </g>
+                    <path d="M101.953 256.212a2.6 2.6 0 0 0-1.157-1q-.738-.358-1.781-.36-1.968.002-3.047 1.282-1.078 1.284-1.078 3.5c0 1.71.398 2.984 1.203 3.828q1.2 1.266 3.703 1.266 2.374 0 3.828-1.922h-5.468v-4.844h11.14v6.86c-.949 1.624-2.258 3.023-3.922 4.187q-2.502 1.734-6.328 1.734-3.392 0-5.906-1.406a9.54 9.54 0 0 1-3.86-3.937q-1.345-2.532-1.343-5.766c0-2.164.445-4.086 1.344-5.766a9.57 9.57 0 0 1 3.843-3.937q2.497-1.407 5.86-1.407c2.863 0 5.191.696 6.984 2.079q2.7 2.064 3.203 5.609Zm0 0" fill="#009f93"></path>
+                    <path d="M122.4 270.806q-3.08 0-5.656-1.453a10.86 10.86 0 0 1-4.094-4.016q-1.516-2.56-1.515-5.766 0-3.198 1.515-5.765a10.8 10.8 0 0 1 4.094-4q2.577-1.437 5.656-1.438 3.094 0 5.641 1.438a10.74 10.74 0 0 1 4.063 4q1.5 2.566 1.5 5.765 0 3.206-1.5 5.766-1.5 2.564-4.079 4.016-2.565 1.452-5.625 1.453m0-6.39q2.028 0 3.141-1.313 1.125-1.312 1.125-3.532 0-2.25-1.125-3.562-1.113-1.313-3.14-1.313-2.065 0-3.172 1.313c-.743.875-1.11 2.062-1.11 3.562 0 1.48.367 2.657 1.11 3.532q1.108 1.312 3.171 1.312m0 0" fill="#009f93"></path>
+                    <path d="M142.912 265.4h6.609v5.187h-13.453v-21.844h6.844Zm0 0" fill="#009f93"></path>
+                    <path d="M160.77 248.743q3.435.001 6 1.39c1.72.919 3.04 2.2 3.97 3.845q1.389 2.472 1.39 5.625-.001 3.112-1.39 5.609c-.93 1.668-2.25 2.98-3.97 3.938q-2.565 1.438-6 1.437h-9.093v-21.844Zm-.609 15.735q2.311 0 3.672-1.266 1.36-1.266 1.36-3.61t-1.36-3.609c-.906-.844-2.133-1.265-3.672-1.265h-1.64v9.75Zm0 0" fill="#009f93"></path>
+                    <path d="M179.217 259.634q0-3.246 1.312-5.766 1.313-2.531 3.75-3.937 2.436-1.407 5.75-1.407 2.824.001 5.063 1.063c1.5.71 2.71 1.715 3.64 3.016q1.407 1.94 1.875 4.53h-7.218q-.504-1.075-1.407-1.671-.906-.61-2.078-.61-1.736.001-2.734 1.297-1.001 1.3-1 3.485-.001 2.19 1 3.484.998 1.299 2.734 1.297c.782 0 1.473-.195 2.078-.594q.902-.609 1.407-1.687h7.218q-.468 2.595-1.875 4.547c-.93 1.293-2.14 2.293-3.64 3q-2.238 1.063-5.063 1.062-3.314 0-5.75-1.406t-3.75-3.937q-1.312-2.532-1.312-5.766m0 0" fill="#009f93"></path>
+                    <path d="M213.71 270.806q-3.08 0-5.656-1.453a10.86 10.86 0 0 1-4.094-4.016q-1.516-2.56-1.515-5.766-.001-3.198 1.516-5.765a10.8 10.8 0 0 1 4.093-4q2.577-1.437 5.656-1.438 3.093 0 5.641 1.438a10.74 10.74 0 0 1 4.063 4q1.5 2.566 1.5 5.765 0 3.206-1.5 5.766-1.5 2.564-4.078 4.016-2.566 1.452-5.626 1.453m0-6.39q2.028 0 3.141-1.313 1.125-1.312 1.125-3.532 0-2.25-1.125-3.562-1.113-1.313-3.14-1.313-2.064 0-3.172 1.313c-.743.875-1.11 2.062-1.11 3.562 0 1.48.367 2.657 1.11 3.532q1.108 1.312 3.172 1.312m0 0" fill="#009f93"></path>
+                    <path d="M241.378 267.29h-7.281l-1.079 3.297h-7.187l8-21.844h7.89l7.97 21.844h-7.22Zm-1.656-5.156-1.985-6.078-1.969 6.078Zm0 0" fill="#009f93"></path>
+                    <path d="M259.77 270.806q-3.925 0-6.468-1.828-2.55-1.84-2.766-5.391h7.282q.153 1.875 1.672 1.875.562.001.937-.25.389-.265.39-.828 0-.763-.843-1.25c-.555-.32-1.414-.688-2.578-1.094q-2.111-.733-3.485-1.437-1.361-.717-2.359-2.079c-.656-.906-.977-2.066-.953-3.484q-.001-2.138 1.094-3.625 1.09-1.499 2.984-2.266 1.904-.78 4.281-.78 4.014 0 6.375 1.859 2.356 1.845 2.485 5.203h-7.375q-.036-.92-.47-1.313a1.44 1.44 0 0 0-1.03-.406.95.95 0 0 0-.72.297q-.28.282-.28.812 0 .739.812 1.22.826.469 2.625 1.155 2.06.769 3.406 1.485a7.1 7.1 0 0 1 2.329 1.969q.984 1.266.984 3.171 0 2.016-.984 3.61c-.657 1.054-1.618 1.883-2.875 2.484-1.25.594-2.743.89-4.47.89m0 0" fill="#009f93"></path>
+                    <path d="M287.66 248.743v5.422h-5.797v16.422h-6.86v-16.422h-5.733v-5.422Zm0 0" fill="#009f93"></path>
+                    <path d="M137.095 284.804q.732.159 1.172.734.452.58.453 1.313 0 1.065-.75 1.687-.739.626-2.063.625h-3.953v-8.484h3.828q1.278.001 2.016.593.733.597.734 1.61c0 .5-.133.918-.39 1.25q-.392.485-1.047.672m-3.078-.703h1.359c.344 0 .601-.07.781-.22q.265-.216.266-.655-.001-.434-.266-.657c-.18-.156-.437-.234-.781-.234h-1.36Zm1.53 3.39q.517 0 .798-.234c.195-.156.297-.383.297-.688 0-.289-.102-.52-.297-.687q-.3-.265-.828-.266h-1.5v1.875Zm0 0" fill="#39ab4a"></path>
+                    <path d="M143.589 280.679v8.484h-2.063v-8.484Zm0 0" fill="#39ab4a"></path>
+                    <path d="M150.715 289.241q-1.208.002-2.203-.547a4.26 4.26 0 0 1-1.579-1.562q-.578-.997-.578-2.235 0-1.249.578-2.234a4.2 4.2 0 0 1 1.579-1.547 4.4 4.4 0 0 1 2.203-.562q1.2 0 2.187.562a4.1 4.1 0 0 1 1.578 1.547q.576.985.578 2.234-.002 1.237-.578 2.235a4.15 4.15 0 0 1-1.578 1.562q-.986.549-2.187.547m0-1.875q1.013 0 1.625-.672.609-.684.609-1.797 0-1.124-.61-1.796-.61-.67-1.624-.672-1.032.001-1.641.672c-.406.437-.61 1.039-.61 1.796 0 .75.204 1.352.61 1.797q.61.673 1.64.672m0 0" fill="#39ab4a"></path>
+                    <path d="M167.413 280.679v8.484h-2.062v-5.094l-1.906 5.094h-1.657l-1.922-5.11v5.11h-2.062v-8.484h2.438l2.39 5.875 2.36-5.875Zm0 0" fill="#39ab4a"></path>
+                    <path d="M172.568 282.335v1.719h2.78v1.593h-2.78v1.86h3.14v1.656h-5.203v-8.484h5.203v1.656Zm0 0" fill="#39ab4a"></path>
+                    <path d="M178.306 284.913q0-1.266.531-2.25a3.9 3.9 0 0 1 1.516-1.531q.983-.563 2.219-.563c1.008 0 1.867.274 2.578.813.719.531 1.203 1.258 1.453 2.172h-2.281a1.85 1.85 0 0 0-.719-.813 2.03 2.03 0 0 0-1.062-.281q-.956.001-1.547.672c-.399.437-.594 1.031-.594 1.781 0 .742.195 1.336.594 1.781q.591.657 1.547.656.593 0 1.062-.28.468-.281.719-.813h2.281q-.375 1.375-1.453 2.172-1.066.796-2.578.797-1.236.002-2.219-.547a4 4 0 0 1-1.516-1.532c-.355-.656-.53-1.398-.53-2.234m0 0" fill="#39ab4a"></path>
+                    <path d="M196.824 280.679v8.484h-2.078v-3.5h-3.219v3.5h-2.062v-8.484h2.063v3.328h3.218v-3.328Zm0 0" fill="#39ab4a"></path>
+                    <path d="M205.187 287.663h-3.172l-.5 1.5h-2.171l3.078-8.484h2.39l3.078 8.484h-2.187Zm-.531-1.594-1.047-3.11-1.047 3.11Zm0 0" fill="#39ab4a"></path>
+                    <path d="M218.014 289.163h-2.063l-3.469-5.234v5.234h-2.062v-8.484h2.063l3.468 5.25v-5.25h2.063Zm0 0" fill="#39ab4a"></path>
+                    <path d="M223.178 280.679v8.484h-2.063v-8.484Zm0 0" fill="#39ab4a"></path>
+                    <path d="M225.944 284.913q-.001-1.266.532-2.25a3.9 3.9 0 0 1 1.515-1.531q.984-.563 2.219-.563c1.008 0 1.867.274 2.578.813.719.531 1.203 1.258 1.453 2.172h-2.281a1.85 1.85 0 0 0-.719-.813 2.03 2.03 0 0 0-1.062-.281q-.956.001-1.547.672c-.399.437-.594 1.031-.594 1.781 0 .742.195 1.336.594 1.781q.591.657 1.547.656.593 0 1.062-.28.468-.281.719-.813h2.281q-.375 1.375-1.453 2.172-1.066.796-2.578.797-1.236.002-2.219-.547a4 4 0 0 1-1.516-1.532c-.355-.656-.53-1.398-.53-2.234m0 0" fill="#39ab4a"></path>
+                    <path d="M240.181 289.241q-.938 0-1.672-.297a2.7 2.7 0 0 1-1.187-.89q-.441-.593-.453-1.438h2.187q.046.487.328.735c.188.156.43.234.735.234q.45 0 .718-.203a.73.73 0 0 0 .266-.594.68.68 0 0 0-.219-.516 1.6 1.6 0 0 0-.515-.328 7 7 0 0 0-.875-.312 10 10 0 0 1-1.344-.5 2.6 2.6 0 0 1-.89-.75q-.375-.5-.376-1.297-.001-1.185.86-1.86.856-.67 2.234-.671 1.405.001 2.266.672.856.675.922 1.859h-2.235q-.033-.405-.312-.64a1.06 1.06 0 0 0-.703-.235.9.9 0 0 0-.61.203q-.234.188-.234.563 0 .421.39.656.387.221 1.204.484.827.282 1.343.547.516.253.89.734.375.471.376 1.235 0 .737-.375 1.328-.361.597-1.063.937c-.468.23-1.023.344-1.656.344m0 0" fill="#39ab4a"></path>
+                </g>
+            </svg>
+        </a>
+        <label class="menu-icon" for="menu-toggle">
+            <span></span><span></span><span></span>
+        </label>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="fascia.html">Fascia</a></li>
+            <li><a href="structural-integration.html" class="active">Structural Integration</a></li>
+            <li><a href="mailto:Johnny.robinson51191@gmail.com" class="btn btn-primary">Contact Us</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ==========================================
+     HERO
+     ========================================== -->
+<section class="hero hero-sub">
+    <div class="hero-bg">
+        <img src="https://static.wixstatic.com/media/7a2b0e_cb4b1453a16d464f8ee7bfcb82207295~mv2.jpg/v1/fill/w_1600,h_776,al_c,q_85,enc_avif,quality_auto/7a2b0e_cb4b1453a16d464f8ee7bfcb82207295~mv2.jpg" alt="Structural Integration Hero">
+    </div>
+    <div class="container">
+        <div class="hero-content reveal">
+            <h1>Structural Integration</h1>
+            <p>Restore Balance, Relieve Pain, and Enhance Movement with Anatomy Trains Structural Integration for Lasting Wellness</p>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     WHAT IS STRUCTURAL INTEGRATION?
+     ========================================== -->
+<section class="section-white">
+    <div class="container">
+        <div class="grid-2">
+            <div class="reveal">
+                <span class="section-label">What is Structural Integration?</span>
+                <h3>Unlocking Balance, Strength & Pain-Free Movement</h3>
+                <p style="margin-top: 20px; color: var(--gray);">Anatomy Trains Structural Integration (ATSI) is an advanced bodywork method that stems from the pioneering work of Dr. Ida Rolf, further developed by Thomas Myers. This approach is evidence-informed, focusing on postural patterns, chronic pain relief, and movement dysfunction through personalized soft tissue treatments.</p>
+                <p style="color: var(--gray);">ATSI works by addressing deep-seated fascial restrictions that contribute to discomfort and misalignment. Research has shown that Structural Integration can significantly reduce chronic stress, improve posture, and decrease dependence on pain medications. The therapy is offered in single sessions, a 3-series, or the full 12-series protocol, following the Anatomy Trains Myofascial Meridians approach.</p>
+            </div>
+            <div class="image-wrapper reveal">
+                <div class="content-image">
+                    <img src="https://static.wixstatic.com/media/7a2b0e_18a917f6936e4c1d8bff17d4c1354796~mv2.jpeg/v1/fill/w_442,h_556,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202025-02-19%20at%2011_14_03%20PM.jpeg" alt="Deep Tissue Fascial Release">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     THE 12-SERIES BREAKDOWN
+     ========================================== -->
+<section class="section-teal">
+    <div class="container">
+        <div class="section-header centered reveal">
+            <span class="section-label">Structural Benefits</span>
+            <h2>The 12-Series Breakdown</h2>
+            <p style="margin-top: 16px; color: rgba(255,255,255,0.85);">The 12-series Structural Integration program systematically releases fascial restrictions, improves posture, and restores movement efficiency. Each session builds on the last, addressing tension patterns, enhancing mobility, and creating long-term balance for a pain-free, more aligned body.</p>
+        </div>
+        <div class="grid-3 reveal">
+            <div class="series-card reveal-delay-1">
+                <div class="series-number">01</div>
+                <h4>Sessions 1-4: Sleeve Sessions</h4>
+                <p>Freeing the front, back, and sides of the body, improving breath, and creating stability.</p>
+            </div>
+            <div class="series-card reveal-delay-2">
+                <div class="series-number">02</div>
+                <h4>Sessions 5-8: Core Sessions</h4>
+                <p>Working with deeper stabilization muscles, addressing hidden imbalances, and improving spinal support.</p>
+            </div>
+            <div class="series-card reveal-delay-3">
+                <div class="series-number">03</div>
+                <h4>Sessions 9-12: Integration Sessions</h4>
+                <p>Bringing it all together to enhance coordination, posture, and long-term structural balance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     HOW STRUCTURAL INTEGRATION WORKS
+     ========================================== -->
+<section class="section-cream">
+    <div class="container">
+        <div class="grid-2">
+            <div class="reveal">
+                <span class="section-label">Restore, Align, Move</span>
+                <h3>How Structural Integration Works</h3>
+                <p style="margin-top: 20px; color: var(--gray);">ATSI consists of 12 progressive sessions designed to release fascial restrictions, improve posture, and restore movement efficiency. Each session is a combination of hands-on fascial manipulation and movement re-education to guide the body back to natural alignment.</p>
+                <p style="color: var(--gray);">Throughout our lives, injuries, stress, and repetitive movements create tension patterns in the body. These patterns become stored in our fascia, affecting mobility and balance. Structural Integration works by freeing up these restrictions and retraining the body for long-term relief and efficiency.</p>
+            </div>
+            <div class="image-wrapper reveal">
+                <div class="content-image">
+                    <img src="https://static.wixstatic.com/media/7a2b0e_86c8bd15a2af4b27be0ff76ca1d253ca~mv2.jpeg/v1/crop/x_119,y_0,w_1361,h_1032/fill/w_546,h_414,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202025-02-20%20at%2011_48_40%20PM.jpeg" alt="Anatomy Trains Structural Integration">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     WHAT TO EXPECT
+     ========================================== -->
+<section class="section-teal">
+    <div class="container">
+        <div class="section-header centered reveal">
+            <span class="section-label">Personalized Treatment Approach</span>
+            <h2>What to Expect in a Structural Integration</h2>
+            <p style="margin-top: 16px; color: rgba(255,255,255,0.85);">Experience a transformative journey through 12 progressive sessions to restore alignment, balance, and movement efficiency</p>
+        </div>
+        <div class="grid-4 reveal">
+            <div class="card card-teal reveal-delay-1">
+                <h4>Postural & Movement Assessment</h4>
+                <p>Identifying imbalances and restrictions affecting movement and alignment</p>
+            </div>
+            <div class="card card-teal reveal-delay-2">
+                <h4>Hands-On Fascial Release</h4>
+                <p>Deep, slow myofascial techniques to ease tension and restore tissue elasticity</p>
+            </div>
+            <div class="card card-teal reveal-delay-3">
+                <h4>Guided Movement Re-Education</h4>
+                <p>Teaching your body new movement patterns for sustainable alignment</p>
+            </div>
+            <div class="card card-teal reveal-delay-4">
+                <h4>Progressive Structural Alignment</h4>
+                <p>Each session builds upon the last to create lasting change and improved posture</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     CTA SECTION
+     ========================================== -->
+<section class="section-cream cta-section">
+    <div class="container">
+        <div class="reveal">
+            <span class="section-label">Begin Your Journey</span>
+            <h2>Start Your Transformation Today</h2>
+            <p>Are you ready to move with ease, reduce pain, and improve your posture? Book a session today and take the first step toward a healthier, more confident body</p>
+            <div class="cta-contact">
+                <a href="#">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Gold Coast, Australia
+                </a>
+                <a href="mailto:Johnny.robinson51191@gmail.com">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Johnny.robinson51191@gmail.com
+                </a>
+                <a href="tel:0438270060">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    0438 270 060
+                </a>
+            </div>
+            <a href="mailto:Johnny.robinson51191@gmail.com" class="btn btn-primary">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- ==========================================
+     FOOTER
+     ========================================== -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <svg preserveAspectRatio="xMidYMid meet" data-bbox="87.937 78.172 199.723 211.069" height="45" viewBox="87.937 78.172 199.723 211.069" xmlns="http://www.w3.org/2000/svg">
+                    <g>
+                        <defs>
+                            <clipPath id="fc1"><path d="M126 78.125h101V236H126Zm0 0"></path></clipPath>
+                            <clipPath id="fc2"><path d="M144 154h93.98v78H144Zm0 0"></path></clipPath>
+                        </defs>
+                        <g clip-path="url(#fc1)">
+                            <path d="M178.668 233.137a59 59 0 0 0 10.496 2.617c-7.601.574-15.426-.383-23.09-3.031-30.183-10.465-46.594-43.649-36.16-73.957 1.59-4.625 3.242-8.328 6.106-12.953 20.8-38 2.257-67.641 2.257-67.641s24.012 17.355 15.774 50.601c14.344-9.062 32.504-11.773 49.773-5.773a57.46 57.46 0 0 1 22.774 14.578c-3.946-2.55-8.27-4.656-12.914-6.285-29.735-10.305-61.668 4.148-71.368 32.289-9.636 28.11 6.614 59.25 36.352 69.555m0 0" fill="#39ab4a"></path>
+                        </g>
+                        <path d="M185.516 96.36q.458.942.722 1.956.27 1.02.332 2.063c.04.7.016 1.394-.082 2.09a10.7 10.7 0 0 1-.48 2.031q-.345.99-.871 1.898a10.8 10.8 0 0 1-2.75 3.113q-.832.633-1.774 1.094c-.629.305-1.277.547-1.953.723a10.5 10.5 0 0 1-4.137.25 10.3 10.3 0 0 1-2.023-.484 10.5 10.5 0 0 1-3.582-2.098q-.78-.696-1.414-1.531a10.7 10.7 0 0 1-1.813-3.738q-.27-1.014-.328-2.063a10.7 10.7 0 0 1 1.43-6.02 10.65 10.65 0 0 1 6.477-4.93 10.5 10.5 0 0 1 4.136-.25q1.037.141 2.028.485a10.6 10.6 0 0 1 6.082 5.41m0 0" fill="#39ab4a"></path>
+                        <g clip-path="url(#fc2)">
+                            <path d="M231.176 203.145c-14.028 18.476-23.504 15.828-32.281 13.753 0 0 11.925-1.023 16.285-8.773 1.683-3-1.782-5.488-5.407-1.82-3.628 3.668-13.168 1.117-18.796.574-5.63-.543-10.72-1.563-14.82 7.625-21.723-11.676-32.345-35.988-24.489-58.832.125-.352.254-.734.379-1.086a46.4 46.4 0 0 0-5.184 10.527c-8.808 25.59 6.14 54.082 33.364 63.528 9.761 3.379 19.304 3.507 28.62.988 13.36-3.637 23.505-14.867 29.133-28.332-2.449-.957-5.246-.223-6.804 1.848m0 0" fill="#009f93"></path>
+                        </g>
+                        <path d="M101.953 256.212a2.6 2.6 0 0 0-1.157-1q-.738-.358-1.781-.36-1.968.002-3.047 1.282-1.078 1.284-1.078 3.5c0 1.71.398 2.984 1.203 3.828q1.2 1.266 3.703 1.266 2.374 0 3.828-1.922h-5.468v-4.844h11.14v6.86c-.949 1.624-2.258 3.023-3.922 4.187q-2.502 1.734-6.328 1.734-3.392 0-5.906-1.406a9.54 9.54 0 0 1-3.86-3.937q-1.345-2.532-1.343-5.766c0-2.164.445-4.086 1.344-5.766a9.57 9.57 0 0 1 3.843-3.937q2.497-1.407 5.86-1.407c2.863 0 5.191.696 6.984 2.079q2.7 2.064 3.203 5.609Zm0 0" fill="#009f93"></path>
+                        <path d="M122.4 270.806q-3.08 0-5.656-1.453a10.86 10.86 0 0 1-4.094-4.016q-1.516-2.56-1.515-5.766 0-3.198 1.515-5.765a10.8 10.8 0 0 1 4.094-4q2.577-1.437 5.656-1.438 3.094 0 5.641 1.438a10.74 10.74 0 0 1 4.063 4q1.5 2.566 1.5 5.765 0 3.206-1.5 5.766-1.5 2.564-4.079 4.016-2.565 1.452-5.625 1.453m0-6.39q2.028 0 3.141-1.313 1.125-1.312 1.125-3.532 0-2.25-1.125-3.562-1.113-1.313-3.14-1.313-2.065 0-3.172 1.313c-.743.875-1.11 2.062-1.11 3.562 0 1.48.367 2.657 1.11 3.532q1.108 1.312 3.171 1.312m0 0" fill="#009f93"></path>
+                        <path d="M142.912 265.4h6.609v5.187h-13.453v-21.844h6.844Zm0 0" fill="#009f93"></path>
+                        <path d="M160.77 248.743q3.435.001 6 1.39c1.72.919 3.04 2.2 3.97 3.845q1.389 2.472 1.39 5.625-.001 3.112-1.39 5.609c-.93 1.668-2.25 2.98-3.97 3.938q-2.565 1.438-6 1.437h-9.093v-21.844Zm-.609 15.735q2.311 0 3.672-1.266 1.36-1.266 1.36-3.61t-1.36-3.609c-.906-.844-2.133-1.265-3.672-1.265h-1.64v9.75Zm0 0" fill="#009f93"></path>
+                        <path d="M137.095 284.804q.732.159 1.172.734.452.58.453 1.313 0 1.065-.75 1.687-.739.626-2.063.625h-3.953v-8.484h3.828q1.278.001 2.016.593.733.597.734 1.61c0 .5-.133.918-.39 1.25q-.392.485-1.047.672m-3.078-.703h1.359c.344 0 .601-.07.781-.22q.265-.216.266-.655-.001-.434-.266-.657c-.18-.156-.437-.234-.781-.234h-1.36Zm1.53 3.39q.517 0 .798-.234c.195-.156.297-.383.297-.688 0-.289-.102-.52-.297-.687q-.3-.265-.828-.266h-1.5v1.875Zm0 0" fill="#39ab4a"></path>
+                        <path d="M143.589 280.679v8.484h-2.063v-8.484Zm0 0" fill="#39ab4a"></path>
+                        <path d="M150.715 289.241q-1.208.002-2.203-.547a4.26 4.26 0 0 1-1.579-1.562q-.578-.997-.578-2.235 0-1.249.578-2.234a4.2 4.2 0 0 1 1.579-1.547 4.4 4.4 0 0 1 2.203-.562q1.2 0 2.187.562a4.1 4.1 0 0 1 1.578 1.547q.576.985.578 2.234-.002 1.237-.578 2.235a4.15 4.15 0 0 1-1.578 1.562q-.986.549-2.187.547m0-1.875q1.013 0 1.625-.672.609-.684.609-1.797 0-1.124-.61-1.796-.61-.67-1.624-.672-1.032.001-1.641.672c-.406.437-.61 1.039-.61 1.796 0 .75.204 1.352.61 1.797q.61.673 1.64.672m0 0" fill="#39ab4a"></path>
+                        <path d="M167.413 280.679v8.484h-2.062v-5.094l-1.906 5.094h-1.657l-1.922-5.11v5.11h-2.062v-8.484h2.438l2.39 5.875 2.36-5.875Zm0 0" fill="#39ab4a"></path>
+                        <path d="M172.568 282.335v1.719h2.78v1.593h-2.78v1.86h3.14v1.656h-5.203v-8.484h5.203v1.656Zm0 0" fill="#39ab4a"></path>
+                        <path d="M178.306 284.913q0-1.266.531-2.25a3.9 3.9 0 0 1 1.516-1.531q.983-.563 2.219-.563c1.008 0 1.867.274 2.578.813.719.531 1.203 1.258 1.453 2.172h-2.281a1.85 1.85 0 0 0-.719-.813 2.03 2.03 0 0 0-1.062-.281q-.956.001-1.547.672c-.399.437-.594 1.031-.594 1.781 0 .742.195 1.336.594 1.781q.591.657 1.547.656.593 0 1.062-.28.468-.281.719-.813h2.281q-.375 1.375-1.453 2.172-1.066.796-2.578.797-1.236.002-2.219-.547a4 4 0 0 1-1.516-1.532c-.355-.656-.53-1.398-.53-2.234m0 0" fill="#39ab4a"></path>
+                        <path d="M196.824 280.679v8.484h-2.078v-3.5h-3.219v3.5h-2.062v-8.484h2.063v3.328h3.218v-3.328Zm0 0" fill="#39ab4a"></path>
+                        <path d="M205.187 287.663h-3.172l-.5 1.5h-2.171l3.078-8.484h2.39l3.078 8.484h-2.187Zm-.531-1.594-1.047-3.11-1.047 3.11Zm0 0" fill="#39ab4a"></path>
+                        <path d="M218.014 289.163h-2.063l-3.469-5.234v5.234h-2.062v-8.484h2.063l3.468 5.25v-5.25h2.063Zm0 0" fill="#39ab4a"></path>
+                        <path d="M223.178 280.679v8.484h-2.063v-8.484Zm0 0" fill="#39ab4a"></path>
+                        <path d="M225.944 284.913q-.001-1.266.532-2.25a3.9 3.9 0 0 1 1.515-1.531q.984-.563 2.219-.563c1.008 0 1.867.274 2.578.813.719.531 1.203 1.258 1.453 2.172h-2.281a1.85 1.85 0 0 0-.719-.813 2.03 2.03 0 0 0-1.062-.281q-.956.001-1.547.672c-.399.437-.594 1.031-.594 1.781 0 .742.195 1.336.594 1.781q.591.657 1.547.656.593 0 1.062-.28.468-.281.719-.813h2.281q-.375 1.375-1.453 2.172-1.066.796-2.578.797-1.236.002-2.219-.547a4 4 0 0 1-1.516-1.532c-.355-.656-.53-1.398-.53-2.234m0 0" fill="#39ab4a"></path>
+                        <path d="M240.181 289.241q-.938 0-1.672-.297a2.7 2.7 0 0 1-1.187-.89q-.441-.593-.453-1.438h2.187q.046.487.328.735c.188.156.43.234.735.234q.45 0 .718-.203a.73.73 0 0 0 .266-.594.68.68 0 0 0-.219-.516 1.6 1.6 0 0 0-.515-.328 7 7 0 0 0-.875-.312 10 10 0 0 1-1.344-.5 2.6 2.6 0 0 1-.89-.75q-.375-.5-.376-1.297-.001-1.185.86-1.86.856-.67 2.234-.671 1.405.001 2.266.672.856.675.922 1.859h-2.235q-.033-.405-.312-.64a1.06 1.06 0 0 0-.703-.235.9.9 0 0 0-.61.203q-.234.188-.234.563 0 .421.39.656.387.221 1.204.484.827.282 1.343.547.516.253.89.734.375.471.376 1.235 0 .737-.375 1.328-.361.597-1.063.937c-.468.23-1.023.344-1.656.344m0 0" fill="#39ab4a"></path>
+                    </g>
+                </svg>
+                <p>Subscribe for the latest updates, tips, and exclusive offers to enhance your movement and wellness.</p>
+            </div>
+            <div>
+                <h5>Navigation</h5>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="fascia.html">Fascia</a></li>
+                    <li><a href="structural-integration.html">Structural Integration</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Contact</h5>
+                <ul class="footer-links">
+                    <li>Gold Coast, Australia</li>
+                    <li><a href="mailto:Johnny.robinson51191@gmail.com">Email Us</a></li>
+                    <li><a href="tel:0438270060">0438 270 060</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5>Stay Updated</h5>
+                <form class="footer-subscribe" onsubmit="return false;">
+                    <input type="email" placeholder="Enter Your Email">
+                    <button type="submit">Submit</button>
+                </form>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/" aria-label="Instagram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+                    </a>
+                    <a href="https://www.facebook.com/" aria-label="Facebook">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/" aria-label="YouTube">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"/><polygon points="9.75,15.02 15.5,11.75 9.75,8.48"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/" aria-label="TikTok">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/" aria-label="LinkedIn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Gold Coast Biomechanics. All Rights Reserved.</p>
+            <p>Pain-Free Movement Therapy</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ==========================================
+     SCRIPTS
+     ========================================== -->
+<script>
+// Scroll-aware navigation
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Scroll reveal animation
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// Close mobile menu on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        document.getElementById('menu-toggle').checked = false;
+    });
+});
+</script>
+
+</body>
+</html>
